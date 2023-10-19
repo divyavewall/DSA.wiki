@@ -26,5 +26,6 @@ As the elements of array are in the range [1,n]
         return duplicate;
     }
 }
-Time Complexity = O(nlogn) + O(n)
-Space Complexity = O(1)
+```
+*  **Time complexity O(nlogn)+O(n)**
+*  **Space complexity O(1)**
