@@ -45,3 +45,29 @@ class Solution {
 ````
 * **Time complexity = O(n^2)**
 * **Also we are using array to store our answer of size 2 then O(2) but constants are ignored in space and time complexity**
+
+## Solution 2 : Optimized Approach
+To improve our runtime complexity, we need a more efficient way to check if the complement exists in the array. If the complement exists, we need to get its index. What is the best way to maintain a mapping of each element in the array to its index? A hash table.
+
+We can reduce loopkup time from O(n) to O(1) 
+```
+class Solution {
+    public int[] twoSum(int[] nums, int target) {
+        HashMap<Integer, Integer> map = new HashMap<>();
+        //put element in map 
+        for(int i =0; i < nums.length; i++){
+            map.put(nums[i], i); //nums[i] = key, i = value
+        }
+        for(int i =0; i < nums.length; i++){
+            int complement = target - nums[i];
+            if(map.containsKey(complement) && map.get(complement) != i){
+                return new int[] {i, map.get(complement)};
+            }
+        }
+        //in case if there is n solution we'll return null
+        return null;
+    }
+}
+```
+* **Time complexity = O(n)**
+* **Space Complexity = O(n)**
