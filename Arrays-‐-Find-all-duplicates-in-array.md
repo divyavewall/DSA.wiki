@@ -26,3 +26,35 @@ class Solution {
 ```
 * **Time complexity = O(n)**
 * **Space complexity = O(1)**
+
+## Solution 2 
+as we know elements lies in range [1, n] then we can use count sort
+```
+class Solution {
+    public void swap(int[] arr, int i, int j){
+        int temp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = temp;
+    }
+    public List<Integer> findDuplicates(int[] nums) {
+      List<Integer> ans = new ArrayList<>();
+      int i =0;
+      while(i < nums.length){
+          int correct = nums[i]-1;
+          if(nums[i] != nums[correct]){
+              swap(nums, i, correct);
+          }else{
+              i++;
+          }
+      }  
+      for(int idx = 0; idx < nums.length; idx++){
+          if(nums[idx] != idx+1){
+              ans.add(nums[idx]);
+          }
+      }
+      return ans;
+    }
+}
+```
+* **Time complexity = O(n)**
+* **Space complexity = O(1)**
