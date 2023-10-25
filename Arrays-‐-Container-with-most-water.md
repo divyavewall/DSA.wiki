@@ -39,3 +39,23 @@ class Solution {
 * **Space complexity = O(1)**
 
 ## Solution 2 : Optimal
+````
+class Solution {
+    public int maxArea(int[] height) {
+        int i = 0;
+        int j = height.length-1;
+        int area = 0;
+        while(i < j){
+            int ht = Math.min(height[i], height[j]);
+            int width = j - i;
+            if(height[i] <= height[j])i++;
+            else j--;
+
+            area = Math.max(area, ht*width);
+        }
+        return area;
+    }
+}
+````
+* **Time complexity = O(n)**
+* **Space complexity = O(1)**
